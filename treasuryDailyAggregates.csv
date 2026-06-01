@@ -1,0 +1,101 @@
+yearsToMaturity,dealerCustomerVolume,atsInterdealerCount,tradeDate,dealerCustomerCount,volumeWeightedAveragePrice,benchmark,atsInterdealerVolume,productCategory
+,121.7,36873,2023-12-14,48268,,,66.1,Bills
+,1.0,88,2023-12-14,139,,,0.4,FRNs
+<= 2 years,32.0,31155,2023-12-14,4827,100.949,On-the-run,60.2,Nominal Coupons
+<= 2 years,28.4,16034,2023-12-14,21683,,Off-the-run,18.0,Nominal Coupons
+> 2 years and <= 3 years,28.3,29539,2023-12-14,3419,100.851,On-the-run,47.3,Nominal Coupons
+> 2 years and <= 3 years,13.1,3586,2023-12-14,5650,,Off-the-run,7.0,Nominal Coupons
+> 3 years and <= 5 years,83.2,90537,2023-12-14,11617,102.138,On-the-run,157.0,Nominal Coupons
+> 3 years and <= 5 years,25.8,2980,2023-12-14,4466,,Off-the-run,13.7,Nominal Coupons
+> 5 years and <= 7 years,12.1,19808,2023-12-14,3250,102.617,On-the-run,28.7,Nominal Coupons
+> 5 years and <= 7 years,10.7,1533,2023-12-14,2865,,Off-the-run,6.2,Nominal Coupons
+> 7 years and <= 10 years,60.2,69193,2023-12-14,13164,104.555,On-the-run,107.3,Nominal Coupons
+> 7 years and <= 10 years,12.0,2282,2023-12-14,3350,,Off-the-run,10.2,Nominal Coupons
+> 10 years and <= 20 years,8.6,8600,2023-12-14,2666,106.97,On-the-run,11.6,Nominal Coupons
+> 10 years and <= 20 years,6.9,2064,2023-12-14,2591,,Off-the-run,4.0,Nominal Coupons
+> 20 years,17.8,23372,2023-12-14,5133,111.545,On-the-run,31.6,Nominal Coupons
+> 20 years,21.8,4997,2023-12-14,4864,,Off-the-run,12.3,Nominal Coupons
+<= 5 years,3.7,223,2023-12-14,125,,On-the-run,2.4,TIPS
+<= 5 years,4.3,2804,2023-12-14,941,,Off-the-run,1.6,TIPS
+> 5 years and <= 10 years,4.8,328,2023-12-14,182,,On-the-run,3.1,TIPS
+> 5 years and <= 10 years,2.5,1204,2023-12-14,446,,Off-the-run,0.8,TIPS
+> 10 years,1.3,139,2023-12-14,119,,On-the-run,0.4,TIPS
+> 10 years,0.9,819,2023-12-14,391,,Off-the-run,0.1,TIPS
+,91.4,32294,2023-12-15,46668,,,60.4,Bills
+,0.6,96,2023-12-15,124,,,0.5,FRNs
+<= 2 years,30.1,24905,2023-12-15,2943,100.824,On-the-run,48.3,Nominal Coupons
+<= 2 years,25.7,15986,2023-12-15,21463,,Off-the-run,15.7,Nominal Coupons
+> 2 years and <= 3 years,21.2,23396,2023-12-15,2403,100.747,On-the-run,38.5,Nominal Coupons
+> 2 years and <= 3 years,14.4,2867,2023-12-15,3992,,Off-the-run,6.3,Nominal Coupons
+> 3 years and <= 5 years,36.8,53094,2023-12-15,6317,102.045,On-the-run,90.5,Nominal Coupons
+> 3 years and <= 5 years,13.4,2671,2023-12-15,4478,,Off-the-run,7.3,Nominal Coupons
+> 5 years and <= 7 years,10.7,14016,2023-12-15,2207,102.605,On-the-run,22.5,Nominal Coupons
+> 5 years and <= 7 years,9.3,1219,2023-12-15,2227,,Off-the-run,4.4,Nominal Coupons
+> 7 years and <= 10 years,29.6,39184,2023-12-15,7469,104.682,On-the-run,61.4,Nominal Coupons
+> 7 years and <= 10 years,7.5,1506,2023-12-15,2777,,Off-the-run,3.8,Nominal Coupons
+> 10 years and <= 20 years,5.0,5778,2023-12-15,1337,107.323,On-the-run,7.2,Nominal Coupons
+> 10 years and <= 20 years,5.6,1707,2023-12-15,2060,,Off-the-run,2.8,Nominal Coupons
+> 20 years,9.1,14760,2023-12-15,2496,112.392,On-the-run,19.6,Nominal Coupons
+> 20 years,13.0,4615,2023-12-15,3521,,Off-the-run,8.8,Nominal Coupons
+<= 5 years,2.6,79,2023-12-15,75,,On-the-run,0.9,TIPS
+<= 5 years,3.7,1172,2023-12-15,840,,Off-the-run,0.4,TIPS
+> 5 years and <= 10 years,2.7,128,2023-12-15,118,,On-the-run,1.0,TIPS
+> 5 years and <= 10 years,1.3,528,2023-12-15,363,,Off-the-run,0.2,TIPS
+> 10 years,0.5,83,2023-12-15,91,,On-the-run,0.4,TIPS
+> 10 years,0.6,486,2023-12-15,351,,Off-the-run,0.2,TIPS
+,118.5,30105,2023-12-18,41555,,,61.3,Bills
+,1.7,114,2023-12-18,144,,,0.7,FRNs
+<= 2 years,19.6,15331,2023-12-18,2368,100.795,On-the-run,34.4,Nominal Coupons
+<= 2 years,18.2,15349,2023-12-18,20235,,Off-the-run,14.3,Nominal Coupons
+> 2 years and <= 3 years,20.7,18486,2023-12-18,2769,100.678,On-the-run,36.1,Nominal Coupons
+> 2 years and <= 3 years,12.0,2409,2023-12-18,3643,,Off-the-run,8.7,Nominal Coupons
+> 3 years and <= 5 years,29.8,34530,2023-12-18,4555,101.979,On-the-run,63.5,Nominal Coupons
+> 3 years and <= 5 years,8.2,2689,2023-12-18,4028,,Off-the-run,6.1,Nominal Coupons
+> 5 years and <= 7 years,5.5,8743,2023-12-18,1685,102.489,On-the-run,13.6,Nominal Coupons
+> 5 years and <= 7 years,7.6,1346,2023-12-18,2396,,Off-the-run,2.0,Nominal Coupons
+> 7 years and <= 10 years,28.1,28886,2023-12-18,5983,104.542,On-the-run,50.8,Nominal Coupons
+> 7 years and <= 10 years,9.2,1454,2023-12-18,2593,,Off-the-run,6.6,Nominal Coupons
+> 10 years and <= 20 years,3.0,4423,2023-12-18,1059,106.927,On-the-run,5.9,Nominal Coupons
+> 10 years and <= 20 years,3.9,1487,2023-12-18,1749,,Off-the-run,1.9,Nominal Coupons
+> 20 years,7.3,11118,2023-12-18,2018,111.934,On-the-run,14.7,Nominal Coupons
+> 20 years,10.2,3285,2023-12-18,3575,,Off-the-run,6.4,Nominal Coupons
+<= 5 years,1.9,99,2023-12-18,82,,On-the-run,0.9,TIPS
+<= 5 years,2.2,501,2023-12-18,859,,Off-the-run,1.6,TIPS
+> 5 years and <= 10 years,2.1,100,2023-12-18,102,,On-the-run,0.9,TIPS
+> 5 years and <= 10 years,0.5,219,2023-12-18,319,,Off-the-run,0.4,TIPS
+> 10 years,0.7,36,2023-12-18,74,,On-the-run,0.2,TIPS
+> 10 years,0.2,185,2023-12-18,231,,Off-the-run,0.0,TIPS
+,145.5,35012,2023-12-19,45970,,,80.5,Bills
+,4.6,105,2023-12-19,148,,,0.4,FRNs
+<= 2 years,14.2,12674,2023-12-19,2732,100.804,On-the-run,25.3,Nominal Coupons
+<= 2 years,18.2,15135,2023-12-19,19976,,Off-the-run,11.9,Nominal Coupons
+> 2 years and <= 3 years,13.7,13063,2023-12-19,1941,100.669,On-the-run,22.9,Nominal Coupons
+> 2 years and <= 3 years,9.2,2246,2023-12-19,3462,,Off-the-run,6.2,Nominal Coupons
+> 3 years and <= 5 years,41.2,36488,2023-12-19,5685,101.997,On-the-run,69.4,Nominal Coupons
+> 3 years and <= 5 years,13.8,2416,2023-12-19,4971,,Off-the-run,8.3,Nominal Coupons
+> 5 years and <= 7 years,7.8,8755,2023-12-19,1409,102.576,On-the-run,14.6,Nominal Coupons
+> 5 years and <= 7 years,8.0,1343,2023-12-19,2244,,Off-the-run,3.3,Nominal Coupons
+> 7 years and <= 10 years,27.5,28812,2023-12-19,6117,104.752,On-the-run,48.5,Nominal Coupons
+> 7 years and <= 10 years,8.7,1294,2023-12-19,2302,,Off-the-run,5.5,Nominal Coupons
+> 10 years and <= 20 years,5.1,5435,2023-12-19,1109,107.322,On-the-run,8.3,Nominal Coupons
+> 10 years and <= 20 years,10.9,1310,2023-12-19,1729,,Off-the-run,4.5,Nominal Coupons
+> 20 years,10.7,11092,2023-12-19,2146,112.49,On-the-run,16.4,Nominal Coupons
+> 20 years,12.1,2554,2023-12-19,3088,,Off-the-run,6.1,Nominal Coupons
+<= 5 years,2.8,92,2023-12-19,74,,On-the-run,1.1,TIPS
+<= 5 years,2.3,496,2023-12-19,762,,Off-the-run,0.9,TIPS
+> 5 years and <= 10 years,2.0,81,2023-12-19,88,,On-the-run,0.8,TIPS
+> 5 years and <= 10 years,0.6,114,2023-12-19,280,,Off-the-run,0.1,TIPS
+> 10 years,0.6,45,2023-12-19,61,,On-the-run,0.3,TIPS
+> 10 years,1.1,137,2023-12-19,257,,Off-the-run,0.2,TIPS
+,139.1,30718,2023-12-20,44407,,,76.5,Bills
+,4.2,180,2023-12-20,196,,,2.3,FRNs
+<= 2 years,13.9,14479,2023-12-20,2590,100.909,On-the-run,31.8,Nominal Coupons
+<= 2 years,19.4,13066,2023-12-20,16577,,Off-the-run,13.5,Nominal Coupons
+> 2 years and <= 3 years,12.1,16849,2023-12-20,2135,100.796,On-the-run,29.1,Nominal Coupons
+> 2 years and <= 3 years,5.4,2110,2023-12-20,3242,,Off-the-run,5.0,Nominal Coupons
+> 3 years and <= 5 years,34.6,39209,2023-12-20,5872,102.17,On-the-run,74.6,Nominal Coupons
+> 3 years and <= 5 years,15.8,2464,2023-12-20,3962,,Off-the-run,9.4,Nominal Coupons
+> 5 years and <= 7 years,9.3,10239,2023-12-20,1358,102.797,On-the-run,18.1,Nominal Coupons
+> 5 years and <= 7 years,8.4,1347,2023-12-20,2272,,Off-the-run,4.7,Nominal Coupons
+> 7 years and <= 10 years,29.5,34207,2023-12-20,6975,104.99,On-the-run,56.3,Nominal Coupons
+> 7 years and <= 10 years,4.7,1335,2023-12-20,2414,,Off-the-run,3.7,Nominal Coupons

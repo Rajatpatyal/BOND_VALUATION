@@ -1,0 +1,11 @@
+dataset,status,record_total
+agencyMarketBreadthMock,204,0
+agencyMarketSentimentMock,204,0
+corporate144AMarketBreadthMock,204,0
+corporate144AMarketSentimentMock,204,0
+corporatesAndAgenciesCappedVolumeMock,204,0
+corporateMarketBreadthMock,204,0
+corporateMarketSentimentMock,204,0
+securitizedProductsCappedVolumeMock,204,0
+treasuryDailyAggregatesMock,204,0
+treasuryMonthlyAggregatesMock,204,0

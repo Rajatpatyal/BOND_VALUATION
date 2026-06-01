@@ -1,0 +1,951 @@
+#!/usr/bin/env python3
+
+# ==========================================================
+# TREASURY MARKET LIQUIDITY & SENTIMENT ANALYTICS PLATFORM
+# USING FINRA TREASURY DAILY AGGREGATES
+# ==========================================================
+
+import requests
+import pandas as pd
+import matplotlib.pyplot as plt
+
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle,
+    PageBreak,
+    Image
+)
+
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet
+
+# ==========================================================
+# CONFIGURATION
+# ==========================================================
+
+CLIENT_ID = "7ae11102eddb42e397fa"
+CLIENT_SECRET = "Champagne@1234"
+
+TOKEN_URL = (
+    "https://ews.fip.finra.org/"
+    "fip/rest/ews/oauth2/access_token"
+    "?grant_type=client_credentials"
+)
+
+DATASET_URL = (
+    "https://api.finra.org/data/group/"
+    "fixedIncomeMarket/name/"
+    "treasuryDailyAggregates"
+)
+
+# ==========================================================
+# AUTHENTICATION
+# ==========================================================
+
+print("=" * 60)
+print("TREASURY MARKET ANALYTICS PLATFORM")
+print("=" * 60)
+
+print("\nAuthenticating...")
+
+token_response = requests.post(
+    TOKEN_URL,
+    auth=(CLIENT_ID, CLIENT_SECRET)
+)
+
+print(
+    "Token Status:",
+    token_response.status_code
+)
+
+if token_response.status_code != 200:
+
+    print(
+        token_response.text
+    )
+
+    raise SystemExit()
+
+token = (
+    token_response.json()
+    ["access_token"]
+)
+
+headers = {
+    "Authorization":
+    f"Bearer {token}",
+
+    "Accept":
+    "application/json"
+}
+
+print(
+    "Authentication Successful"
+)
+
+# ==========================================================
+# DOWNLOAD DATA
+# ==========================================================
+
+# ==========================================================
+# DOWNLOAD DATA
+# ==========================================================
+
+print("\nDownloading Treasury Data...")
+
+all_rows = []
+
+offset = 0
+limit = 5000
+
+while True:
+
+    payload = {
+        "limit": limit,
+        "offset": offset
+    }
+
+    response = requests.post(
+        DATASET_URL,
+        headers=headers,
+        json=payload
+    )
+
+    print(
+        f"Offset={offset}",
+        f"Status={response.status_code}"
+    )
+
+    if response.status_code != 200:
+
+        print(response.text)
+
+        break
+
+    rows = response.json()
+
+    print(
+        f"Rows Returned: {len(rows)}"
+    )
+
+    if len(rows) == 0:
+
+        print(
+            "No more records found."
+        )
+
+        break
+
+    all_rows.extend(rows)
+
+    print(
+        f"Total Downloaded: {len(all_rows)}"
+    )
+
+    offset += limit
+
+print(
+    f"\nFinished Download. Total Records: {len(all_rows)}"
+)
+# ==========================================================
+# CREATE DATAFRAME
+# ==========================================================
+
+print(
+    "\nCreating DataFrame..."
+)
+
+df = pd.DataFrame(
+    all_rows
+)
+
+print(
+    "Rows:",
+    len(df)
+)
+
+print(
+    "Columns:",
+    len(df.columns)
+)
+
+print(
+    "\nColumn Names:"
+)
+
+print(
+    df.columns.tolist()
+)
+
+print(
+    "\nSample Data:"
+)
+
+print(
+    df.head()
+)
+
+# ==========================================================
+# SAVE RAW DATA
+# ==========================================================
+
+df.to_csv(
+    "treasuryDailyAggregates_FULL.csv",
+    index=False
+)
+
+print(
+    "\nSaved treasuryDailyAggregates_FULL.csv"
+)
+
+# ==========================================================
+# DATA CLEANING
+# ==========================================================
+
+print(
+    "\nCleaning Data..."
+)
+
+df["tradeDate"] = pd.to_datetime(
+    df["tradeDate"]
+)
+
+numeric_cols = [
+
+    "dealerCustomerVolume",
+
+    "dealerCustomerCount",
+
+    "atsInterdealerVolume",
+
+    "atsInterdealerCount",
+
+    "volumeWeightedAveragePrice"
+]
+
+for col in numeric_cols:
+
+    if col in df.columns:
+
+        df[col] = pd.to_numeric(
+            df[col],
+            errors="coerce"
+        )
+
+# ==========================================================
+# LIQUIDITY SCORE
+# ==========================================================
+
+print(
+    "\nCalculating Liquidity Score..."
+)
+
+df["LiquidityScore"] = (
+
+    df["dealerCustomerVolume"]
+
+    +
+
+    df["atsInterdealerVolume"]
+
+)
+
+# ==========================================================
+# DEALER PARTICIPATION
+# ==========================================================
+
+df["DealerParticipationPct"] = (
+        df["dealerCustomerVolume"]
+
+    /
+
+    (
+
+        df["dealerCustomerVolume"]
+
+        +
+
+        df["atsInterdealerVolume"]
+
+    )
+
+) * 100
+
+# ==========================================================
+# DAILY LIQUIDITY
+# ==========================================================
+
+print(
+    "\nBuilding Daily Liquidity Metrics..."
+)
+
+daily_liquidity = (
+
+    df.groupby(
+        "tradeDate"
+    )
+
+    ["LiquidityScore"]
+
+    .sum()
+
+    .reset_index()
+
+)
+
+daily_liquidity.to_csv(
+    "daily_liquidity.csv",
+    index=False
+)
+
+# ==========================================================
+# SENTIMENT SCORE
+# ==========================================================
+
+print(
+    "Calculating Sentiment Score..."
+)
+
+daily_liquidity = (
+    daily_liquidity
+    .sort_values(
+        "tradeDate"
+    )
+)
+
+daily_liquidity["30DayAvg"] = (
+
+    daily_liquidity[
+        "LiquidityScore"
+    ]
+
+    .rolling(
+        30
+    )
+
+    .mean()
+
+)
+
+daily_liquidity["SentimentScore"] = (
+
+    daily_liquidity[
+        "LiquidityScore"
+    ]
+
+    /
+
+    daily_liquidity[
+        "30DayAvg"
+    ]
+
+)
+
+daily_liquidity.to_csv(
+    "daily_sentiment.csv",
+    index=False
+)
+
+# ==========================================================
+# MATURITY ANALYSIS
+# ==========================================================
+
+print(
+    "Running Maturity Analysis..."
+)
+
+maturity_analysis = (
+
+    df.groupby(
+        "yearsToMaturity"
+    )
+
+    .agg({
+
+        "LiquidityScore":
+        "sum",
+
+        "dealerCustomerVolume":
+        "sum",
+
+        "atsInterdealerVolume":
+        "sum",
+
+        "DealerParticipationPct":
+        "mean"
+
+    })
+
+    .reset_index()
+
+)
+
+maturity_analysis.to_csv(
+    "maturity_analysis.csv",
+    index=False
+)
+
+print(
+    maturity_analysis.head()
+)
+
+# ==========================================================
+# PRODUCT CATEGORY ANALYSIS
+# ==========================================================
+
+print(
+    "\nRunning Product Category Analysis..."
+)
+
+product_analysis = (
+
+    df.groupby(
+        "productCategory"
+    )
+
+    .agg({
+
+        "LiquidityScore":
+        "sum",
+
+        "dealerCustomerVolume":
+        "sum",
+
+        "atsInterdealerVolume":
+        "sum"
+
+    })
+
+    .reset_index()
+
+)
+
+product_analysis.to_csv(
+    "product_analysis.csv",
+    index=False
+)
+
+print(
+    product_analysis.head()
+)
+
+# ==========================================================
+# BENCHMARK ANALYSIS
+# ==========================================================
+
+print(
+    "\nRunning Benchmark Analysis..."
+)
+
+benchmark_analysis = (
+
+    df.groupby(
+        "benchmark"
+    )
+
+    .agg({
+
+        "LiquidityScore":
+        "sum",
+
+        "dealerCustomerVolume":
+        "sum",
+
+        "atsInterdealerVolume":
+        "sum"
+
+    })
+
+    .reset_index()
+
+)
+
+benchmark_analysis.to_csv(
+    "benchmark_analysis.csv",
+    index=False
+)
+
+print(
+    benchmark_analysis.head()
+)
+
+# ==========================================================
+# DASHBOARD SUMMARY
+# ==========================================================
+
+dashboard = pd.DataFrame({
+
+    "Metric":[
+
+        "Total Records",
+
+        "Total Liquidity",
+
+        "Average Liquidity",
+
+        "Average Dealer Participation"
+
+    ],
+
+    "Value":[
+
+        len(df),
+
+        df[
+            "LiquidityScore"
+        ].sum(),
+
+        df[
+            "LiquidityScore"
+        ].mean(),
+
+        df[
+            "DealerParticipationPct"
+        ].mean()
+
+    ]
+})
+
+dashboard.to_csv(
+    "dashboard_summary.csv",
+    index=False
+)
+
+print(
+    "\nDashboard Summary"
+)
+
+print(
+    dashboard
+)
+
+# ==========================================================
+# CHART 1
+# TREASURY MARKET LIQUIDITY
+# ==========================================================
+
+print(
+    "\nCreating Liquidity Chart..."
+)
+
+plt.figure(
+    figsize=(14,6)
+)
+
+plt.plot(
+
+    daily_liquidity[
+        "tradeDate"
+    ],
+
+    daily_liquidity[
+        "LiquidityScore"
+    ],
+
+    linewidth=2
+
+)
+
+plt.title(
+    "Treasury Market Liquidity"
+)
+
+plt.xlabel(
+    "Trade Date"
+)
+
+plt.ylabel(
+    "Liquidity Score"
+)
+
+plt.grid(True)
+
+plt.tight_layout()
+
+plt.savefig(
+    "treasury_liquidity.png"
+)
+
+plt.close()
+
+# ==========================================================
+# CHART 2
+# SENTIMENT SCORE
+# ==========================================================
+
+print(
+    "Creating Sentiment Chart..."
+)
+
+plt.figure(
+    figsize=(14,6)
+)
+
+plt.plot(
+
+    daily_liquidity[
+        "tradeDate"
+    ],
+
+    daily_liquidity[
+        "SentimentScore"
+    ],
+
+    linewidth=2
+
+)
+
+plt.axhline(
+
+    y=1.0,
+
+    linestyle="--"
+
+)
+
+plt.title(
+    "Treasury Market Sentiment"
+)
+
+plt.xlabel(
+    "Trade Date"
+)
+
+plt.ylabel(
+    "Sentiment Score"
+)
+
+plt.grid(True)
+
+plt.tight_layout()
+
+plt.savefig(
+    "treasury_sentiment.png"
+)
+
+plt.close()
+
+# ==========================================================
+# CHART 3
+# MATURITY LIQUIDITY
+# ==========================================================
+
+print(
+    "Creating Maturity Chart..."
+)
+
+plt.figure(
+    figsize=(12,6)
+)
+
+plt.bar(
+
+    maturity_analysis[
+        "yearsToMaturity"
+    ],
+
+    maturity_analysis[
+        "LiquidityScore"
+    ]
+
+)
+
+plt.xticks(
+    rotation=45
+)
+
+plt.title(
+    "Liquidity By Maturity Bucket"
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    "maturity_liquidity.png"
+)
+
+plt.close()
+
+# ==========================================================
+# CHART 4
+# PRODUCT CATEGORY LIQUIDITY
+# ==========================================================
+
+print(
+    "Creating Product Category Chart..."
+)
+
+plt.figure(
+    figsize=(12,6)
+)
+
+plt.bar(
+
+    product_analysis[
+        "productCategory"
+    ],
+
+    product_analysis[
+        "LiquidityScore"
+    ]
+
+)
+
+plt.xticks(
+    rotation=45
+)
+
+plt.title(
+    "Liquidity By Product Category"
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    "product_liquidity.png"
+)
+
+plt.close()
+
+# ==========================================================
+# PDF REPORT
+# ==========================================================
+
+print(
+    "\nGenerating PDF Report..."
+)
+
+pdf = SimpleDocTemplate(
+    "Treasury_Market_Analytics_Report.pdf"
+)
+
+styles = getSampleStyleSheet()
+
+elements = []
+
+# ----------------------------------------------------------
+# TITLE
+# ----------------------------------------------------------
+
+elements.append(
+    Paragraph(
+        "Treasury Market Liquidity & Sentiment Analytics Report",
+        styles["Title"]
+    )
+)
+
+elements.append(
+    Spacer(1,12)
+)
+
+elements.append(
+    Paragraph(
+        "Generated from FINRA Treasury Daily Aggregates",
+        styles["Normal"]
+    )
+)
+
+elements.append(
+    Spacer(1,20)
+)
+
+# ----------------------------------------------------------
+# EXECUTIVE SUMMARY
+# ----------------------------------------------------------
+
+elements.append(
+    Paragraph(
+        "Executive Summary",
+        styles["Heading1"]
+    )
+)
+
+table_data = [
+    ["Metric","Value"]
+]
+
+for _, row in dashboard.iterrows():
+
+    table_data.append([
+
+        str(row["Metric"]),
+
+        str(row["Value"])
+
+    ])
+
+summary_table = Table(
+    table_data
+)
+
+summary_table.setStyle(
+
+    TableStyle([
+
+        (
+            "BACKGROUND",
+            (0,0),
+            (-1,0),
+            colors.lightgrey
+        ),
+
+        (
+            "GRID",
+            (0,0),
+            (-1,-1),
+            1,
+            colors.black
+        )
+
+    ])
+
+)
+
+elements.append(
+    summary_table
+)
+
+elements.append(
+    PageBreak()
+)
+
+# ----------------------------------------------------------
+# MATURITY ANALYSIS TABLE
+# ----------------------------------------------------------
+
+elements.append(
+    Paragraph(
+        "Maturity Bucket Analysis",
+        styles["Heading1"]
+    )
+)
+
+maturity_table_data = [
+    maturity_analysis.columns.tolist()
+]
+
+for _, row in maturity_analysis.iterrows():
+
+    maturity_table_data.append(
+        row.astype(str).tolist()
+    )
+
+maturity_table = Table(
+    maturity_table_data
+)
+
+elements.append(
+    maturity_table
+)
+
+elements.append(
+    PageBreak()
+)
+
+# ----------------------------------------------------------
+# CHARTS
+# ----------------------------------------------------------
+
+for chart in [
+
+    "treasury_liquidity.png",
+
+    "treasury_sentiment.png",
+
+    "maturity_liquidity.png",
+
+    "product_liquidity.png"
+
+]:
+
+    elements.append(
+        Paragraph(
+            chart,
+            styles["Heading2"]
+        )
+    )
+
+    elements.append(
+
+        Image(
+            chart,
+            width=500,
+            height=250
+        )
+
+    )
+
+    elements.append(
+        Spacer(1,20)
+    )
+
+# ----------------------------------------------------------
+# BUILD PDF
+# ----------------------------------------------------------
+
+pdf.build(
+    elements
+)
+
+print(
+    "\nPDF Created Successfully"
+)
+
+print(
+    "Treasury_Market_Analytics_Report.pdf"
+)
+
+print(
+    "\nGenerated Files:"
+)
+
+print(
+    "treasuryDailyAggregates_FULL.csv"
+)
+
+print(
+    "daily_liquidity.csv"
+)
+
+print(
+    "daily_sentiment.csv"
+)
+
+print(
+    "maturity_analysis.csv"
+)
+
+print(
+    "benchmark_analysis.csv"
+)
+
+print(
+    "product_analysis.csv"
+)
+
+print(
+    "dashboard_summary.csv"
+)
+
+print(
+    "treasury_liquidity.png"
+)
+
+print(
+    "treasury_sentiment.png"
+)
+
+print(
+    "maturity_liquidity.png"
+)
+
+print(
+    "product_liquidity.png"
+)
+
+print(
+    "Treasury_Market_Analytics_Report.pdf"
+)
